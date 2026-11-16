@@ -223,7 +223,7 @@ class FinvizHomePage(BasePage):
         super().__init__(config_file)
         self.driver = self.create_firefox_driver()
         self.driver.delete_all_cookies()
-        self.json = self.load_json_data_into_memory()
+        self.json_array = "home_page"
 
         # home page locators
         self.search = (By.ID, '_r_1_')
@@ -379,10 +379,11 @@ class FinvizHomePage(BasePage):
         # Target: Flatten and restructure into {user_id: user_role}
         # We use .get() defensively inside the comprehension to handle missing nested fields safely
         # user_roles is defined as a dictionary because of { ...}
+
         home_locators = {
             web_element.get("id"): web_element.get("element", {}).get("xpath", "Unknown")
             # users returns a list, thus get("users", [])
-            for web_element in json_data.get("home_page", [])
+            for web_element in json_data.get(self.json_array, [])
         }
 
         return home_locators

@@ -25,6 +25,7 @@ class BasePage:
         self.api_url = 'https://elite.finviz.com/export.ashx?'
         self.driver = None
         self.generic_element = None
+        self.json = self.load_json_data_into_memory()
 
     def create_firefox_driver(self):
         # Get GeckoDriver path from INI file
