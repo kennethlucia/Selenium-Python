@@ -1,6 +1,7 @@
 import sys
 import json
 import yfinance as yf
+import FinvizHomePage
 
 def get_stock_data(ticker):
     try:
@@ -19,6 +20,10 @@ def get_stock_data(ticker):
         print(json.dumps({"error": str(e)}))
 
 if __name__ == "__main__":
-    # Pass the ticker symbol as a command line argument
-    if len(sys.argv) > 1:
-        get_stock_data(sys.argv[1])
+     # Pass the ticker symbol as a command line argument
+     if len(sys.argv) > 1:
+         get_stock_data(sys.argv[1])
+
+     homepage = FinvizHomePage.FinvizHomePage('config.ini')
+
+
