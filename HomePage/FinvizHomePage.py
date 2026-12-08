@@ -110,16 +110,6 @@ def print_parameter_for_ticker(ticker, parameter, file_path):
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
-def log_attribute_name_by_value(locator_tuple):
-        """Scans the instance's attributes in real time to find and log the name."""
-        # self.__dict__ contains all attributes defined on this instance
-        for attr_name, attr_value in self.__dict__.items():
-            if attr_value == locator_tuple:
-                logging.info(f"Interacting with element locator: '{attr_name}'")
-                return attr_name
-
-        logging.warning(f"Locator tuple {locator_tuple} not found in attributes.")
-        return None
 
 def to_self_str(attr_name: str) -> str:
     return f"self.{attr_name}"
@@ -377,19 +367,7 @@ class FinvizHomePage(BasePage):
         if len(self.problem_locators) > 0:
             self.driver.quit()
 
-    def get_homepage_locator_map(self, json_string: dict) -> dict:
 
-        # Target: Flatten and restructure into {user_id: user_role}
-        # We use .get() defensively inside the comprehension to handle missing nested fields safely
-        # user_roles is defined as a dictionary because of { ...}
-
-        home_locators = {
-            web_element.get("id"): web_element.get("element", {}).get("xpath", "Unknown")
-            # users returns a list, thus get("users", [])
-            for web_element in json_data.get(self.json_array, [])
-        }
-
-        return home_locators
 
 
 class ScreenerPage:
