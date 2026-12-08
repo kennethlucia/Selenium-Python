@@ -26,6 +26,7 @@ class BasePage:
         self.driver = None
         self.generic_element = None
         self.json = self.load_json_data_into_memory()
+        self.json_array = None
 
     def create_firefox_driver(self):
         # Get GeckoDriver path from INI file
@@ -66,6 +67,22 @@ class BasePage:
         with open("page_objects_mappings.json", "r", encoding="utf-8") as file:
             data = json.load(file)
             return data
+
+    def get_locator_map(self) -> dict:
+
+        # Target: Flatten and restructure into {user_id: user_role}
+        # We use .get() defensively inside the comprehension to handle missing nested fields safely
+        # user_roles is defined as a dictionary because of { ...}
+
+        json_data = self.load_json_data_into_memory()
+
+        locators = {
+            web_element.get("id"): web_element.get("element", {}).get("xpath", "Unknown")
+            # users returns a list, thus get("users", [])
+            for web_element in json_data.get(self.json_array, [])
+        }
+
+        return locators
 
     def click_element(self,locator):
 
