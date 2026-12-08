@@ -16,14 +16,14 @@ from typing import Sequence, Optional
 from pathlib import Path
 
 # Sample nested JSON payload
-json_data = {
-    "status": "success",
-    "metadata": {"version": "2.1"},
-    "home_page": [
-        {"id": "self.home", "element": {"name": "Home_Button", "xpath": "//a[@href=\"/\" and text()=\"Home\"]"}},
-        {"id": "self.login", "element": {"name": "Login_Button", "xpath": '//a[@href="/login"]'}}
-    ]
-}
+# json_data = {
+#     "status": "success",
+#     "metadata": {"version": "2.1"},
+#     "home_page": [
+#         {"id": "self.home", "element": {"name": "Home_Button", "xpath": "//a[@href=\"/\" and text()=\"Home\"]"}},
+#         {"id": "self.login", "element": {"name": "Login_Button", "xpath": '//a[@href="/login"]'}}
+#     ]
+# }
 
 def get_url():
     return "https://www.finviz.com"
@@ -243,7 +243,10 @@ class FinvizHomePage(BasePage):
         # temporary xpath to test select dropdown
         self.dividend_yield = (By.XPATH, '//select[@id="fs_fa_div"]')
 
-        self.locator_map = self.get_homepage_locator_map(self.json)
+        #self.locator_map = self.get_homepage_locator_map(self.json)
+
+        # Inherits from BasePage using overridden json_array
+        self.locator_map = self.get_locator_map()
 
         for key in self.locator_map.keys():
             temp_tuple = (By.XPATH,self.locator_map.get(key))
