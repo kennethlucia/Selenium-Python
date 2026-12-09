@@ -6,14 +6,8 @@ from selenium.webdriver.support.select import Select
 from BasePage import BasePage
 from FinvizStockPage import FinvizStockPage, FinvizETFPage
 import requests
-import logging
-import json
-
 import argparse
-import sys
-from argparse import ArgumentParser
 from typing import Sequence, Optional
-from pathlib import Path
 
 # Sample nested JSON payload used for determining locators via page_objects_mappings.json
 # json_data = {
