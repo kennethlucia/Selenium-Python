@@ -67,7 +67,7 @@ def user_input():
             # 1. Take input and convert to integer
             options = {print(y + " *", end=" ") for y in valid_screeners}
             print()
-            user_input = input("Enter A Screener name from above and Ticker Symbol seperated by a space or Enter 'script-input:' ")
+            user_input = input("Enter A Screener name from above and Ticker Symbol separated by a space.")
 
 
             if user_input != "script-input":
@@ -116,42 +116,45 @@ def to_self_str(attr_name: str) -> str:
 
 
 def main(argv: Optional[Sequence[str]] = None):
-    # 1. Create the ArgumentParser object with a description
-    parser = argparse.ArgumentParser(
-        description="A script shows stock screener parameters for a stock Ticker.",
-        prog="my_script"  # Optional: specify a custom program name for help messages
-    )
-
-    # 2. Add arguments (positional and optional)
-    # Positional argument: 'name' is required and has no leading dashes
-    parser.add_argument("screener_name", help="The name of the screener.")
-    parser.add_argument("ticker_group", help="The Ticker symbol.")
-
-    # Optional argument: '-v' or '--verbose' acts as a flag
-    parser.add_argument(
-        "-v", "--verbose",
-        action="store_true",  # Stores True if the flag is present, False otherwise
-        help="Increase output verbosity."
-    )
-
-    # 3. Parse the arguments
-    input_args = parser.parse_args(argv)  # Pass argv to make the main function testable
-    # If argv is None, parser.parse_args() automatically looks at sys.argv
-
-    if input_args.verbose:
-        print(f"Screener deployed. {input_args.screener_name}.")
-        print(f"Ticker chosen. {input_args.ticker_group}.")
-
-    print(parser.description)
-
     screener = None
     equity = None
 
-    input_params = user_input()
-    if input_params == "script-input": # Input set in Run Configuration
+    if argv is not None:
+
+        # 1. Create the ArgumentParser object with a description
+        parser = argparse.ArgumentParser(
+            description="A script shows stock screener parameters for a stock Ticker.",
+            prog="my_script"  # Optional: specify a custom program name for help messages
+        )
+
+        # 2. Add arguments (positional and optional)
+        # Positional argument: 'name' is required and has no leading dashes
+        parser.add_argument("screener_name", help="The name of the screener.")
+        parser.add_argument("ticker_group", help="The Ticker symbol.")
+
+        # Optional argument: '-v' or '--verbose' acts as a flag
+        parser.add_argument(
+            "-v", "--verbose",
+            action="store_true",  # Stores True if the flag is present, False otherwise
+            help="Increase output verbosity."
+        )
+
+        # 3. Parse the arguments
+        input_args = parser.parse_args(argv)  # Pass argv to make the main function testable
+        # If argv is None, parser.parse_args() automatically looks at sys.argv
+
+        if input_args.verbose:
+            print(f"Screener deployed. {input_args.screener_name}.")
+            print(f"Ticker chosen. {input_args.ticker_group}.")
+
+        print(parser.description)
+
         screener = input_args.screener_name
         equity = input_args.ticker_group
+
     else:
+
+        input_params = user_input()
         screener = input_params.split(" ")[0]   # Input set at Console
         equity = input_params.split(" ")[1]
 
