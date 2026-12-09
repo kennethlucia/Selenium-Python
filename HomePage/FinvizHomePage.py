@@ -209,7 +209,7 @@ class FinvizHomePage(BasePage):
 
         # home page locators
         self.search = (By.ID, '_r_1_')
-        #self.screener = (By.XPATH, '//a[@href="/screener/stocks"]')
+        self.screener = (By.XPATH, '//a[@href="/screener/stocks"]')
 
         # screener page locators
         self.decriptive = (By.XPATH, "//div[text()='Descriptive']")
@@ -281,7 +281,6 @@ class FinvizHomePage(BasePage):
 
     def click_screener(self):
         try:
-           self.screener = self.click_element("self.screener")
            self.driver.find_element(*self.screener).click()
         except ValueError:
            self.quit()
