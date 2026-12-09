@@ -15,7 +15,7 @@ from argparse import ArgumentParser
 from typing import Sequence, Optional
 from pathlib import Path
 
-# Sample nested JSON payload
+# Sample nested JSON payload used for determining locators via page_objects_mappings.json
 # json_data = {
 #     "status": "success",
 #     "metadata": {"version": "2.1"},
@@ -107,14 +107,8 @@ def print_parameter_for_ticker(ticker, parameter, file_path):
         else:
             continue
     return keys
-
-logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
-
-
 def to_self_str(attr_name: str) -> str:
     return f"self.{attr_name}"
-
-
 def main(argv: Optional[Sequence[str]] = None):
     screener = None
     equity = None
@@ -209,6 +203,7 @@ def main(argv: Optional[Sequence[str]] = None):
         # print_parameter_for_ticker()
         keys = print_parameter_for_ticker(equity, 'Sector', config_file_path )
         finviz_home_page.quit()
+
 class FinvizHomePage(BasePage):
     driver = None
 
@@ -369,9 +364,6 @@ class FinvizHomePage(BasePage):
         list_size = len(self.problem_locators)
         if len(self.problem_locators) > 0:
             self.driver.quit()
-
-
-
 
 class ScreenerPage:
 
