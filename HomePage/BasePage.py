@@ -1,12 +1,15 @@
 import configparser
-import os
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.firefox.service import Service
 from selenium.webdriver.firefox.options import Options
 from pathlib import Path
 import json
-from colorama import Fore, Back, Style, init
+
+def load_json_data_into_memory():
+    with open("page_objects_mappings.json", "r", encoding="utf-8") as file:
+        data = json.load(file)
+        return data
 
 
 class BasePage:
@@ -25,8 +28,9 @@ class BasePage:
         self.api_url = 'https://elite.finviz.com/export.ashx?'
         self.driver = None
         self.generic_element = None
-        self.json = self.load_json_data_into_memory()
+        self.json = load_json_data_into_memory()
         self.json_array = None
+        self.locator_map = None
 
     def create_firefox_driver(self):
         # Get GeckoDriver path from INI file
@@ -63,18 +67,13 @@ class BasePage:
         self.user = self.config.get('user', 'username')
         self.password = self.config.get('password', 'password')
 
-    def load_json_data_into_memory(self):
-        with open("page_objects_mappings.json", "r", encoding="utf-8") as file:
-            data = json.load(file)
-            return data
-
     def get_locator_map(self) -> dict:
 
         # Target: Flatten and restructure into {user_id: user_role}
         # We use .get() defensively inside the comprehension to handle missing nested fields safely
         # user_roles is defined as a dictionary because of { ...}
 
-        json_data = self.load_json_data_into_memory()
+        json_data = load_json_data_into_memory()
 
         locators = {
             web_element.get("id"): web_element.get("element", {}).get("xpath", "Unknown")
@@ -83,4 +82,13 @@ class BasePage:
         }
 
         return locators
+
+    def make_locators(self):
+        temp_tuple = None
+        self.locator_map = self.get_locator_map()
+        for key in self.locator_map.keys():
+            temp_tuple = (By.XPATH, self.locator_map.get(key))
+            setattr(self, key.split(".")[1], temp_tuple)
+
+        return temp_tuple
 
