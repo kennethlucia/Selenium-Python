@@ -13,12 +13,16 @@ class LoginPage(BasePage):
     
     def __init__(self,driver,config_file='config.ini'):
         super().__init__(config_file)
+        self.json_array = "login_page"
         self.driver = driver
         self.choose_email = (By.XPATH,'//a[@href="/login-email?remember=true"]')
         self.email = (By.XPATH, '//input[@name="email"]')
         self.password_locator = (By.XPATH, '//input[@name="password"]')
         self.login = (By.XPATH, '//button[@type="submit"]')
         self.continue_on = (By.XPATH, '//a[@href="/try-free-trial?handler=continue"] ')
+
+        # Inherits from BasePage using overridden json_array and makes the locators dynamically
+        self.make_locators()
 
         self.get_user_login()
 
