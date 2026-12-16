@@ -358,7 +358,7 @@ class FinvizHomePage(BasePage):
         if len(self.problem_locators) > 0:
             self.driver.quit()
 
-class ScreenerPage:
+class ScreenerPage(BasePage):
 
     # TODO - Add call to make_locators(self): inherited from BasePage
     # TODO - and comment out locators in __init__() to test it.
