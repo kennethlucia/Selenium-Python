@@ -360,18 +360,18 @@ class FinvizHomePage(BasePage):
 
 class ScreenerPage(BasePage):
 
-    # TODO - Add call to make_locators(self): inherited from BasePage
-    # TODO - and comment out locators in __init__() to test it.
     def __init__(self, driver):
         self.driver = driver
         self.json_array = "screen_page"
-        self.overview = (By.XPATH, "//a[text()='Overview']")
-        self.valuation = (By.XPATH, "//a[text()='Valuation']")
-        self.financial = (By.XPATH, "//a[text()='Financial']")
-        self.ownership = (By.XPATH, "//a[text()='Ownership']")
-        self.performance = (By.XPATH, "//a[text()='Performance']")
-        self.technical = (By.XPATH, "//a[text()='Technical']")
-        self.etfperf = (By.XPATH, "//a[text()='ETF Perf']")
+        # self.overview = (By.XPATH, "//a[text()='Overview']")
+        # self.valuation = (By.XPATH, "//a[text()='Valuation']")
+        # self.financial = (By.XPATH, "//a[text()='Financial']")
+        # self.ownership = (By.XPATH, "//a[text()='Ownership']")
+        # self.performance = (By.XPATH, "//a[text()='Performance']")
+        # self.technical = (By.XPATH, "//a[text()='Technical']")
+        # self.etfperf = (By.XPATH, "//a[text()='ETF Perf']")
+
+        self.make_locators()
 
     def click_overview(self):
         self.driver.find_element(*self.overview).click()
