@@ -3,12 +3,23 @@
     "metadata": {"version": "2.1"},
     "home_page": [
         {"id": "self.home", "element": {"name": "Home_Button", "xpath": "//a[@href=\"/\" and text()=\"Home\"]"}},
-        {"id": "self.login", "element": {"name": "Login_Button", "xpath": "//a[@href=\"/login\"]"}}
+        {"id": "self.login", "element": {"name": "Login_Button", "xpath": "//a[@href=\"/login\"]"}},
+        {"id": "self.screener", "element": {"name": "Stock_Screener_Button", "xpath": "//a[@href=\"/screener/stocks\"]"}},
+        {"id": "self.search", "element": {"name": "Search_Text_Box", "xpath": "//input[@id=\"_r_1_\"]"}}
         ],
     "login_page": [
         {"id": "self.choose_email", "element" : {"name": "Choose_Email_Button", "xpath": "//a[@href=\"/login-email?remember=true\"]"}},
         {"id": "self.email", "element" : {"name": "Email_Button", "xpath": "//input[@name=\"email\"]"}},
         {"id": "self.password_locator", "element" : {"name": "Password_Button", "xpath": "//input[@name=\"password\"]"}},
         {"id": "self.login", "element" : {"name": "Login_Button", "xpath": "//button[@type=\"submit\"]"}}
+        ],
+    "screen_page": [
+        {"id": "self.overview", "element" : {"name": "Overview_Button", "xpath": "//a[text()='Overview']"}},
+        {"id": "self.valuation", "element" : {"name": "Valuation_Button", "xpath": "//a[text()='Valuation']"}},
+        {"id": "self.financial", "element" : {"name": "Financial_Button", "xpath": "//a[text()='Financial']"}},
+        {"id": "self.ownership", "element" : {"name": "Ownership_Button", "xpath": "//a[text()='Ownership']"}},
+        {"id": "self.performance", "element" : {"name": "Performance_Button", "xpath": "//a[text()='Performance']"}},
+        {"id": "self.technical", "element" : {"name": "Technical_Button", "xpath": "//a[text()='Technical']"}},
+        {"id": "self.etfperf", "element" : {"name": "ETF_Performance_Button", "xpath": "//a[text()='ETF Perf']"}}
         ]
 }
