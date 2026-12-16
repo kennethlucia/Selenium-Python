@@ -360,8 +360,11 @@ class FinvizHomePage(BasePage):
 
 class ScreenerPage:
 
+    # TODO - Add call to make_locators(self): inherited from BasePage
+    # TODO - and comment out locators in __init__() to test it.
     def __init__(self, driver):
         self.driver = driver
+        self.json_array = "screen_page"
         self.overview = (By.XPATH, "//a[text()='Overview']")
         self.valuation = (By.XPATH, "//a[text()='Valuation']")
         self.financial = (By.XPATH, "//a[text()='Financial']")
