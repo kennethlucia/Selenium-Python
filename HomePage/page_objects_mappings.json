@@ -19,7 +19,6 @@
         {"id": "self.financial", "element" : {"name": "Financial_Button", "xpath": "//a[text()='Financial']"}},
         {"id": "self.ownership", "element" : {"name": "Ownership_Button", "xpath": "//a[text()='Ownership']"}},
         {"id": "self.performance", "element" : {"name": "Performance_Button", "xpath": "//a[text()='Performance']"}},
-        {"id": "self.technical", "element" : {"name": "Technical_Button", "xpath": "//a[text()='Technical']"}},
-        {"id": "self.etfperf", "element" : {"name": "ETF_Performance_Button", "xpath": "//a[text()='ETF Perf']"}}
+        {"id": "self.technical", "element" : {"name": "Technical_Button", "xpath": "//a[text()='Technical']"}}
         ]
 }
