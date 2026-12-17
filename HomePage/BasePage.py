@@ -5,6 +5,8 @@ from selenium.webdriver.firefox.service import Service
 from selenium.webdriver.firefox.options import Options
 from pathlib import Path
 import json
+import html
+
 
 def load_json_data_into_memory():
     with open("page_objects_mappings.json", "r", encoding="utf-8") as file:
@@ -15,7 +17,6 @@ def load_json_data_into_memory():
 class BasePage:
     user = None
     password = None
-
 
     def __init__(self, config_file='config.ini'):
         script_dir = Path(__file__).parent
@@ -31,6 +32,7 @@ class BasePage:
         self.json = load_json_data_into_memory()
         self.json_array = None
         self.locator_map = None
+        self.failed_locators = None
 
     def create_firefox_driver(self):
         # Get GeckoDriver path from INI file
@@ -91,4 +93,43 @@ class BasePage:
             setattr(self, key.split(".")[1], temp_tuple)
 
         return temp_tuple
+
+    def format_locator_failures(self, failed_locators):
+        loaded_json = load_json_data_into_memory()
+        formatted_json = html.escape(json.dumps(loaded_json, indent=4))
+
+        for by_type, locator_value in failed_locators:
+            # Format the tuple to match how json.dumps() writes it
+            json_pair = json.dumps({by_type: locator_value})[1:-1].strip()
+            target = html.escape(json_pair)
+
+            red_target = f'<span style="color: red; font-weight: bold;">{target}</span>'
+            formatted_json = formatted_json.replace(target, red_target)
+
+        colored_html = f"""
+        <html>
+        <body style="background-color: #1e1e1e; color: #d4d4d4; font-family: Consolas, monospace;">
+        <pre>{formatted_json}</pre>
+        </body>
+        </html>
+        """
+
+        with open("locators.html", "w", encoding="utf-8") as file:
+            file.write(colored_html)
+
+    def evaluate_locators(self):
+        map = self.locator_map
+        locate = map.keys()
+        key_list = list(locate)
+        if len(key_list) > 0:
+            for key in key_list:
+                temp_locator = map[key]
+                final_locator_tuple = (By.XPATH, temp_locator)
+                number_elements = self.driver.find_elements(*final_locator_tuple)
+                if len(number_elements) > 0:
+                    self.driver.find_element(*final_locator_tuple).click()
+                else:
+                    self.failed_locators.append(final_locator_tuple)
+
+        return self.failed_locators
 
