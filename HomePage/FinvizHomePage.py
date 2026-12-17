@@ -363,15 +363,17 @@ class ScreenerPage(BasePage):
     def __init__(self, driver):
         self.driver = driver
         self.json_array = "screen_page"
-        # self.overview = (By.XPATH, "//a[text()='Overview']")
-        # self.valuation = (By.XPATH, "//a[text()='Valuation']")
-        # self.financial = (By.XPATH, "//a[text()='Financial']")
-        # self.ownership = (By.XPATH, "//a[text()='Ownership']")
-        # self.performance = (By.XPATH, "//a[text()='Performance']")
-        # self.technical = (By.XPATH, "//a[text()='Technical']")
-        # self.etfperf = (By.XPATH, "//a[text()='ETF Perf']")
+        self.failed_locators = []
 
         self.make_locators()
+        self.failed_locators = self.evaluate_locators()
+
+        if len(self.failed_locators) > 0:
+            print("Dynamic locator creation failed, reference locators.html")
+            self.format_locator_failures(self.failed_locators)
+            self.quit()
+        else:
+            print("Locators in ScreenerPage __init__ are dynamically created and map properly")
 
     def click_overview(self):
         self.driver.find_element(*self.overview).click()
@@ -446,28 +448,16 @@ class ETFScreener:
 
 if __name__ == "__main__":
     #main()
-
     finviz_home_page = FinvizHomePage('config.ini')  # Inherits the Configuration from BasePage.py
     finviz_home_page.open()
     finviz_home_page.maximize_window()
     finviz_home_page.close_tab(1)
-    # finviz_home_page.test_for_bad_locators()
-
     finviz_home_page.click_login()
 
     screener_page = finviz_home_page.click_screener()
-    map = screener_page.locator_map
-
-
-    locate = map.keys()
-    key_list = list(locate)
-
-    for key in key_list:
-        temp_locator = map[key]
-        final_locator_tuple = (By.XPATH,temp_locator)
-        screener_page.driver.find_element(*final_locator_tuple).click()
 
     print("")
+
 
 
 
